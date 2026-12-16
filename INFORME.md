@@ -36,6 +36,9 @@ Las imágenes reproducen fragmentos de la salida real del comando.
 
 ![Resumen inicial: las cinco compuertas fallaron](evidencias/ci-local-inicial.png)
 
+Consulta el [anexo de PowerShell](#anexo-capturas-de-los-errores-en-powershell)
+para ver los mensajes completos de las cinco compuertas.
+
 **Después de los cambios**
 
 ![Resultados finales de cobertura y resumen de las cinco compuertas](evidencias/ci-local-final.png)
@@ -47,3 +50,42 @@ La evidencia corresponde a la [ejecución del commit `44297ac`](https://github.c
 El enlace requiere acceso al repositorio privado.
 
 ![Cinco pasos aprobados en GitHub Actions, según la salida de gh run view](evidencias/github-actions.png)
+
+## Anexo: capturas de los errores en PowerShell
+
+Volví a ejecutar `python ci_local.py` en una copia temporal del enunciado original y
+mostré su salida en una ventana de Windows PowerShell para capturarla por partes.
+Se ocultó el valor literal del token de ejemplo y se abreviaron las rutas temporales.
+En esta repetición, la función original tardó **5,13 s**; el límite seguía siendo **0,5 s**.
+
+### 1. Ruff — mensajes completos (1 de 2)
+
+![Salida de PowerShell: hallazgos F401 y E712 de Ruff](evidencias/powershell-ruff-1.png)
+
+### 1. Ruff — mensajes completos (2 de 2)
+
+![Salida de PowerShell: continuación de los hallazgos de Ruff, incluido E722](evidencias/powershell-ruff-2.png)
+
+### 2. Pytest-cov — cobertura inferior al 80 %
+
+![Salida de PowerShell: 51,43 % de cobertura frente al mínimo del 80 %](evidencias/powershell-cobertura-1.png)
+
+### 3. Pytest — prueba de rendimiento fuera del límite
+
+![Salida de PowerShell: detalle del fallo de rendimiento de 5,13 s](evidencias/powershell-rendimiento-1.png)
+
+### 4. Bandit — mensajes completos (1 de 2)
+
+![Salida de PowerShell: hallazgos B105, B307 e inicio de B311; token omitido](evidencias/powershell-bandit-1.png)
+
+### 4. Bandit — mensajes completos (2 de 2)
+
+![Salida de PowerShell: continuación del hallazgo B311 y resumen de Bandit](evidencias/powershell-bandit-2.png)
+
+### 5. pip-audit — hallazgos sobre Jinja2 3.1.2
+
+![Salida de PowerShell: lista completa de avisos de pip-audit](evidencias/powershell-pip-audit-1.png)
+
+### Resumen — cinco compuertas en falla
+
+![Salida de PowerShell: resumen de la ejecución del enunciado original](evidencias/powershell-resumen-1.png)
