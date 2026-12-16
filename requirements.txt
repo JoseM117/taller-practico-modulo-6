@@ -1,0 +1,2 @@
+# Dependencias de la aplicación (plantillas para los reportes)
+jinja2==3.1.6

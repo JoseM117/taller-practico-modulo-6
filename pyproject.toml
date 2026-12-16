@@ -1,0 +1,16 @@
+# Configuración de las herramientas de calidad (un solo archivo).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["rendimiento: pruebas que miden tiempo de ejecución"]
+
+[tool.coverage.report]
+fail_under = 80        # umbral mínimo de cobertura (quality gate)
+show_missing = true    # muestra las líneas que ninguna prueba ejecuta
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F"]    # E: estilo (pycodestyle)  F: errores lógicos (pyflakes)

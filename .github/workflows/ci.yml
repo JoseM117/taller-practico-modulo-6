@@ -1,0 +1,33 @@
+name: CI calidad
+
+on: [push, pull_request]
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: 1. Análisis estático (ruff)
+        run: ruff check .
+
+      - name: 2. Pruebas + cobertura >= 80 %
+        run: pytest -m "not rendimiento" --cov=gastos --cov-report=term-missing
+
+      - name: 3. Rendimiento
+        run: pytest -m rendimiento
+
+      - name: 4. Seguridad del código (bandit)
+        run: bandit -q gastos.py
+
+      - name: 5. Dependencias (pip-audit)
+        run: pip-audit -r requirements.txt
