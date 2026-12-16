@@ -39,3 +39,11 @@ Las imágenes reproducen fragmentos de la salida real del comando.
 **Después de los cambios**
 
 ![Resultados finales de cobertura y resumen de las cinco compuertas](evidencias/ci-local-final.png)
+
+## Verificación en GitHub Actions
+
+El flujo `CI calidad` ejecutó las cinco compuertas correctamente en Linux con Python 3.12.
+La evidencia corresponde a la [ejecución del commit `44297ac`](https://github.com/JoseM117/taller-practico-modulo-6/actions/runs/49911880592).
+El enlace requiere acceso al repositorio privado.
+
+![Cinco pasos aprobados en GitHub Actions, según la salida de gh run view](evidencias/github-actions.png)
